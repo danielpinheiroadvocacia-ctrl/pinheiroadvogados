@@ -410,3 +410,7 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .fotos-grid{margin-bottom:0;align-items:start}
 .membro-foto .foto{object-position:50% 12%}
 @media (max-width:640px){.fotos-grid{grid-template-columns:repeat(2,1fr);gap:20px}.membro-foto .nome{font-size:.9rem}.membro-foto .foto-marca{width:22px;right:10px;top:10px}}
+
+/* Apresentação no perfil */
+.perfil-bio{display:flex;flex-direction:column;gap:14px;margin-bottom:12px;padding-bottom:22px;border-bottom:1px solid var(--claro)}
+.perfil-bio p{margin:0;line-height:1.75}

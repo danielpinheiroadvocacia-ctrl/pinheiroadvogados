@@ -220,10 +220,10 @@
       var esp = (m.especializacoes || []).filter(Boolean);
       pf.innerHTML = '<div class="perfil">' + (m.foto ? '<div class="perfil-foto">' + fotoBox(m) + '</div>' : '') +
         '<div class="perfil-info">' +
+        (m.bio ? '<div class="perfil-bio">' + String(m.bio).split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('') + '</div>' : '') +
         (m.oab ? '<p class="oab">' + esc(m.oab) + '</p>' : '') +
         (m.titulacao ? '<h2 class="perfil-tit">' + esc(m.titulacao) + '</h2>' : '') +
         (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
-        (m.bio ? '<p class="perfil-bio">' + esc(m.bio) + '</p>' : '') +
         (areas ? '<h2 class="perfil-tit">Áreas de atuação</h2><div class="tags">' + areas + '</div>' : '') +
         (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
         '<a class="voltar" href="' + ROOT + 'equipe.html">&#8249; Voltar para a Equipe jurídica</a>' +
