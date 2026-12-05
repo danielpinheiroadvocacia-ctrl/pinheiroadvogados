@@ -365,3 +365,9 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .equipe-grid .membro.destaque .foto{width:100%;height:auto;aspect-ratio:960/1042;object-fit:cover;object-position:center;align-self:start}
 .equipe-grid .membro.destaque:not(.sem-foto) .info{justify-content:center}
 @media (max-width:700px){.equipe-grid .membro.destaque:not(.sem-foto){grid-template-columns:1fr}}
+
+/* Fotos individuais: preto e branco; coloridas ao passar o mouse (ou ao focar com o teclado) */
+.membro .foto{filter:grayscale(1);transition:filter .6s ease}
+.membro:hover .foto,.membro:focus-within .foto{filter:grayscale(0)}
+/* celulares e tablets (sem mouse): a foto já aparece colorida */
+@media (hover:none){.membro .foto{filter:none}}
