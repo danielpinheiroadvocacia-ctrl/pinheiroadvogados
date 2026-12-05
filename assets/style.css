@@ -379,3 +379,27 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(0,0,0,.35));transition:opacity .6s ease}
 .membro:hover .foto-marca{opacity:1}
 @media (max-width:700px){.membro .foto-marca{width:70px;right:14px;top:14px}}
+
+/* Equipe: advogados com foto aparecem só com foto e nome; o perfil abre ao clicar */
+.fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px;margin-bottom:56px}
+@media (min-width:1000px){.fotos-grid{grid-template-columns:repeat(4,1fr)}}
+.membro-foto{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--escuro)}
+.membro-foto .foto-box{position:relative;overflow:hidden;line-height:0;background:var(--claro)}
+.membro-foto .foto{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1);transition:filter .6s ease,transform .8s ease}
+.membro-foto:hover .foto,.membro-foto:focus-visible .foto{filter:grayscale(0);transform:scale(1.03)}
+.membro-foto .nome{font-weight:700;font-size:1.02rem;line-height:1.3;text-align:center;padding-bottom:8px;border-bottom:1px solid var(--claro);transition:border-color .3s}
+.membro-foto:hover .nome{border-color:var(--escuro)}
+@media (hover:none){.membro-foto .foto{filter:none}}
+/* só o símbolo da logo, discreto, sobre a foto */
+.membro-foto .foto-marca,.perfil-foto .foto-marca{position:absolute;right:16px;top:16px;width:30px;height:auto;opacity:.85;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));transition:opacity .6s ease}
+.membro-foto:hover .foto-marca{opacity:1}
+/* Página de perfil */
+.perfil{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:56px;align-items:start}
+.perfil-foto .foto-box{position:relative;line-height:0}
+.perfil-foto .foto{width:100%;height:auto;display:block}
+.perfil-info{display:flex;flex-direction:column;gap:14px}
+.perfil-tit{font-size:1rem;font-weight:600;color:var(--escuro);margin:8px 0 0}
+.perfil-info .especializacoes{grid-template-columns:1fr}
+.perfil-bio{line-height:1.75}
+.perfil-info .voltar{margin-top:24px}
+@media (max-width:760px){.perfil{grid-template-columns:1fr;gap:32px}.perfil-foto{max-width:420px}}

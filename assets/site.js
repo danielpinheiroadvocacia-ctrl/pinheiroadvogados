@@ -170,25 +170,67 @@
   }
 
   // Equipe jurídica
+  function slug(n) { return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function fotoBox(m) {
+    return '<div class="foto-box"><img class="foto" src="' + esc(img(m.foto)) + '" alt="Foto de ' + esc(m.nome) + '">' +
+      '<img class="foto-marca" src="' + ROOT + 'marca/simbolo-prata.svg" alt="" aria-hidden="true"></div>';
+  }
+  function cartao(m, destaque) {
+    var areas = (m.areas || []).map(function (s) { return '<span>' + esc(AREAS[s] || s) + '</span>'; }).join('');
+    var esp = (m.especializacoes || []).filter(Boolean);
+    return '<article class="membro sem-foto' + (destaque ? ' destaque' : '') + '">' +
+      '<div class="info"><span class="cargo">' + esc(m.cargo || '') + '</span><h3>' + esc(m.nome) + '</h3>' +
+      (m.oab ? '<span class="oab">' + esc(m.oab) + '</span>' : '') +
+      (m.titulacao ? '<p class="titulacao">' + esc(m.titulacao) + '</p>' : '') +
+      (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
+      (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
+      (areas ? '<div class="tags">' + areas + '</div>' : '') +
+      (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
+      '</div></article>';
+  }
+  function membros() {
+    return getJSON('equipe.json').then(function (d) { return (d && d.membros) || []; }).catch(function () { return []; })
+      .then(function (l) { return l.filter(function (m) { return m && m.nome; }); });
+  }
   var eq = document.getElementById('equipe');
   if (eq) {
-    getJSON('equipe.json').then(function (d) { return (d && d.membros) || []; }).catch(function () { return []; }).then(function (l) {
-      l = l.filter(function (m) { return m && m.nome; });
+    membros().then(function (l) {
       if (!l.length) { eq.innerHTML = vazio('Equipe em atualização', 'Os perfis dos profissionais do escritório serão apresentados aqui.'); return; }
-      eq.innerHTML = '<div class="equipe-grid' + (l.length === 1 ? ' solo' : '') + '">' + l.map(function (m, i) {
-        var areas = (m.areas || []).map(function (s) { return '<span>' + esc(AREAS[s] || s) + '</span>'; }).join('');
-        var esp = (m.especializacoes || []).filter(Boolean);
-        return '<article class="membro' + (m.foto ? '' : ' sem-foto') + (i === 0 && l.length > 1 ? ' destaque' : '') + '">' +
-          (m.foto ? '<div class="foto-box"><img class="foto" src="' + esc(img(m.foto)) + '" alt="Foto de ' + esc(m.nome) + '"><img class="foto-marca" src="' + ROOT + 'marca/logo-vertical-prata.svg" alt="" aria-hidden="true"></div>' : '') +
-          '<div class="info"><span class="cargo">' + esc(m.cargo || '') + '</span><h3>' + esc(m.nome) + '</h3>' +
-          (m.oab ? '<span class="oab">' + esc(m.oab) + '</span>' : '') +
-          (m.titulacao ? '<p class="titulacao">' + esc(m.titulacao) + '</p>' : '') +
-          (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
-          (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
-          (areas ? '<div class="tags">' + areas + '</div>' : '') +
-          (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
-          '</div></article>';
+      var comFoto = l.filter(function (m) { return m.foto; }), semFoto = l.filter(function (m) { return !m.foto; });
+      var html = '';
+      // Com foto: só a foto e o nome; o perfil completo abre ao clicar
+      if (comFoto.length) html += '<div class="fotos-grid">' + comFoto.map(function (m) {
+        return '<a class="membro-foto" href="' + ROOT + 'advogado.html?p=' + slug(m.nome) + '" aria-label="Ver perfil de ' + esc(m.nome) + '">' +
+          fotoBox(m) + '<span class="nome">' + esc(m.nome) + '</span></a>';
       }).join('') + '</div>';
+      if (semFoto.length) html += '<div class="equipe-grid' + (semFoto.length === 1 ? ' solo' : '') + '">' +
+        semFoto.map(function (m, i) { return cartao(m, !comFoto.length && i === 0 && semFoto.length > 1); }).join('') + '</div>';
+      eq.innerHTML = html;
+    });
+  }
+
+  // Perfil individual (advogado.html?p=nome-do-advogado)
+  var pf = document.getElementById('perfil');
+  if (pf) {
+    var alvo = (location.search.match(/[?&]p=([^&]+)/) || [])[1] || '';
+    membros().then(function (l) {
+      var m = l.filter(function (x) { return slug(x.nome) === decodeURIComponent(alvo); })[0];
+      if (!m) { pf.innerHTML = vazio('Perfil não encontrado', 'Volte à <a href="' + ROOT + 'equipe.html">Equipe jurídica</a>.'); return; }
+      document.title = m.nome + ' · Pinheiro Advogados';
+      document.getElementById('perfil-nome').textContent = m.nome;
+      document.getElementById('perfil-cargo').textContent = m.cargo || '';
+      var areas = (m.areas || []).map(function (s) { return '<span>' + esc(AREAS[s] || s) + '</span>'; }).join('');
+      var esp = (m.especializacoes || []).filter(Boolean);
+      pf.innerHTML = '<div class="perfil">' + (m.foto ? '<div class="perfil-foto">' + fotoBox(m) + '</div>' : '') +
+        '<div class="perfil-info">' +
+        (m.oab ? '<p class="oab">' + esc(m.oab) + '</p>' : '') +
+        (m.titulacao ? '<h2 class="perfil-tit">' + esc(m.titulacao) + '</h2>' : '') +
+        (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
+        (m.bio ? '<p class="perfil-bio">' + esc(m.bio) + '</p>' : '') +
+        (areas ? '<h2 class="perfil-tit">Áreas de atuação</h2><div class="tags">' + areas + '</div>' : '') +
+        (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
+        '<a class="voltar" href="' + ROOT + 'equipe.html">&#8249; Voltar para a Equipe jurídica</a>' +
+        '</div></div>';
     });
   }
 
