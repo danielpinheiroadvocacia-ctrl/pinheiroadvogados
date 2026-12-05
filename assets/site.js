@@ -196,15 +196,12 @@
   if (eq) {
     membros().then(function (l) {
       if (!l.length) { eq.innerHTML = vazio('Equipe em atualização', 'Os perfis dos profissionais do escritório serão apresentados aqui.'); return; }
-      var comFoto = l.filter(function (m) { return m.foto; }), semFoto = l.filter(function (m) { return !m.foto; });
-      var html = '';
-      // Com foto: só a foto e o nome; o perfil completo abre ao clicar
-      if (comFoto.length) html += '<div class="fotos-grid">' + comFoto.map(function (m) {
-        return '<a class="membro-foto" href="' + ROOT + 'advogado.html?p=' + slug(m.nome) + '" aria-label="Ver perfil de ' + esc(m.nome) + '">' +
-          fotoBox(m) + '<span class="nome">' + esc(m.nome) + '</span></a>';
+      // Todos lado a lado, como no modelo: foto (ou espaço reservado com o símbolo) e nome; o perfil abre ao clicar
+      var html = '<div class="fotos-grid">' + l.map(function (m) {
+        var box = m.foto ? fotoBox(m) : '<div class="foto-box foto-vazia-box"><img class="foto-vazia-simb" src="' + ROOT + 'marca/simbolo-prata.svg" alt="" aria-hidden="true"></div>';
+        return '<a class="membro-foto' + (m.foto ? '' : ' sem-foto') + '" href="' + ROOT + 'advogado.html?p=' + slug(m.nome) + '" aria-label="Ver perfil de ' + esc(m.nome) + '">' +
+          box + '<span class="nome">' + esc(m.nome) + '</span></a>';
       }).join('') + '</div>';
-      if (semFoto.length) html += '<div class="equipe-grid' + (semFoto.length === 1 ? ' solo' : '') + '">' +
-        semFoto.map(function (m, i) { return cartao(m, !comFoto.length && i === 0 && semFoto.length > 1); }).join('') + '</div>';
       eq.innerHTML = html;
     });
   }
