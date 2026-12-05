@@ -418,3 +418,13 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .perfil-bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
 .perfil-bio p:first-child{font-size:1.12rem;font-weight:500;color:var(--escuro);line-height:1.6;padding-left:16px;border-left:3px solid var(--escuro)}
 @media (max-width:640px){.perfil-bio p{text-align:left;hyphens:manual}}
+
+/* Perfil: seção "Atuação" (áreas do advogado, com link para a página de cada área) */
+.perfil-atuacao{margin-top:28px}
+.perfil-atuacao h2{font-size:1.35rem;font-weight:800;color:var(--escuro);margin:0 0 12px}
+.perfil-atuacao ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--claro)}
+.perfil-atuacao li{border-bottom:1px solid var(--claro)}
+.perfil-atuacao a{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;color:var(--escuro);text-decoration:none;font-weight:600;transition:padding .25s}
+.perfil-atuacao a::after{content:"\203A";font-size:1.3rem;color:var(--medio);transition:transform .25s}
+.perfil-atuacao a:hover{padding-left:8px}
+.perfil-atuacao a:hover::after{transform:translateX(4px)}

@@ -224,7 +224,9 @@
         (m.oab ? '<p class="oab">' + esc(m.oab) + '</p>' : '') +
         (m.titulacao ? '<h2 class="perfil-tit">' + esc(m.titulacao) + '</h2>' : '') +
         (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
-        (areas ? '<h2 class="perfil-tit">Áreas de atuação</h2><div class="tags">' + areas + '</div>' : '') +
+        ((m.areas || []).length ? '<div class="perfil-atuacao"><h2>Atuação</h2><ul>' + m.areas.map(function (a) {
+          return '<li><a href="' + ROOT + 'areas/' + esc(a) + '.html">' + esc(AREAS[a] || a) + '</a></li>';
+        }).join('') + '</ul></div>' : '') +
         (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
         '<a class="voltar" href="' + ROOT + 'equipe.html">&#8249; Voltar para a Equipe jurídica</a>' +
         '</div></div>';

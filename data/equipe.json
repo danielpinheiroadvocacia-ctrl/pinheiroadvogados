@@ -13,7 +13,12 @@
         "Licitações e Contratos",
         "Direito e Processo Civil"
       ],
-      "areas": [],
+      "areas": [
+        "direito-publico",
+        "direito-civil",
+        "direito-empresarial",
+        "direito-do-servidor-publico"
+      ],
       "bio": "Daniel Pinheiro da Silva Filho é advogado e dedica sua carreira ao Direito Civil, Empresarial, Legislativo e Público, em especial às licitações e contratações públicas.\n\nNa Prefeitura de Extremoz, atuou como Agente de Contratação e Pregoeiro Oficial, Coordenador de Auditoria do Controle Interno da Controladoria-Geral, Assessor Jurídico na Procuradoria-Geral do Município e Assessor Jurídico da Secretaria Municipal de Planejamento, Administração, Finanças e Informação.\n\nNa Prefeitura de São Gonçalo do Amarante, foi Assessor Jurídico da Secretaria Municipal de Licitação, Contratos, Compras e Convênios e integrou a equipe de apoio ao Agente de Contratação e Pregoeiro.\n\nAssessorou ainda a Prefeitura de São Miguel do Gostoso e as Câmaras Municipais de Vila Flor, Passagem e Lagoa Salgada.\n\nÉ pós-graduado em Licitações e Contratações Públicas, Advocacia Municipal, Direito Público e Processo Legislativo, e pós-graduando em Direito e Processo Civil. É capacitado como Pregoeiro e Agente de Contratação pela ENAP e é membro das Comissões de Direito Administrativo e de Direito Municipal da OAB/RN.",
       "email": ""
     },
@@ -27,7 +32,10 @@
         "Direito Previdenciário",
         "Direito de Família e Sucessões"
       ],
-      "areas": [],
+      "areas": [
+        "direito-previdenciario",
+        "familia-e-sucessoes"
+      ],
       "bio": "",
       "email": ""
     },
@@ -42,7 +50,11 @@
         "Direito e Processo Penal",
         "Direito Administrativo"
       ],
-      "areas": [],
+      "areas": [
+        "direito-trabalhista",
+        "direito-criminal",
+        "direito-publico"
+      ],
       "bio": "Larissa de Araújo Alves Rodrigues da Silva é advogada e dedica sua carreira ao Direito do Trabalho, ao Direito Administrativo e ao Direito Penal, com experiência na assessoria jurídica à Administração Pública municipal.\n\nNa Prefeitura de Extremoz, atuou como Assessora Jurídica da Secretaria Municipal de Saúde, Supervisora de Assessoria Jurídica das Secretarias, na Procuradoria-Geral do Município, e Assessora Especial do Núcleo de Assessoria Jurídica das Secretarias, na Procuradoria Jurídica do Município.\n\nNo Tribunal de Justiça do Rio Grande do Norte (TJRN), adquiriu experiência profissional em diferentes setores do Poder Judiciário, com atuação no Apoio ao Desenvolvimento Jurisdicional (ADJ) e na Secretaria do Fórum da Comarca de Extremoz/RN, desenvolvendo atividades relacionadas à rotina processual, elaboração de minutas de sentenças e pesquisas de jurisprudência e doutrina.\n\nÉ bacharela em Direito pela Universidade Potiguar e pós-graduada em Direito do Trabalho e Processo do Trabalho, com capacitação para o magistério superior, em Direito Administrativo e em Direito e Processo Penal. Tem capacitações em licitações e contratações públicas pela Escola Superior de Advocacia do RN e pela Escola de Contas do TCE/RN, e em previdência dos servidores públicos pela ENAP.",
       "email": ""
     },
@@ -55,7 +67,9 @@
       "especializacoes": [
         "Direito Público"
       ],
-      "areas": [],
+      "areas": [
+        "direito-publico"
+      ],
       "bio": "",
       "email": ""
     }
