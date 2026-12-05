@@ -414,3 +414,7 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 /* Apresentação no perfil */
 .perfil-bio{display:flex;flex-direction:column;gap:14px;margin-bottom:12px;padding-bottom:22px;border-bottom:1px solid var(--claro)}
 .perfil-bio p{margin:0;line-height:1.75}
+/* Texto do perfil justificado, com o primeiro parágrafo em destaque */
+.perfil-bio p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.perfil-bio p:first-child{font-size:1.12rem;font-weight:500;color:var(--escuro);line-height:1.6;padding-left:16px;border-left:3px solid var(--escuro)}
+@media (max-width:640px){.perfil-bio p{text-align:left;hyphens:manual}}
