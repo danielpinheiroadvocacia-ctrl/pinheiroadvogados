@@ -340,9 +340,17 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .link-social svg{width:18px;height:18px}
 .link-social:hover{color:var(--branco)}
 
-/* Foto da equipe (página Equipe jurídica) */
-.foto-equipe{padding-block:64px 48px}
-.foto-equipe figure{margin:0 auto;max-width:520px;display:flex;flex-direction:column;gap:14px}
-.foto-equipe img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px rgba(35,31,32,.18)}
-.foto-equipe figcaption{text-align:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--medio)}
-.foto-equipe + section{padding-top:56px}
+/* Foto da equipe integrada à faixa escura do topo (página Equipe jurídica) */
+.faixa.com-foto{padding-bottom:0}
+.faixa.com-foto .marca-agua{display:none}
+.faixa .wrap.faixa-grid{display:grid;flex-direction:initial;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:end}
+.faixa-texto{display:flex;flex-direction:column;gap:14px;padding-bottom:64px;align-self:center}
+.faixa-foto{margin:0;position:relative}
+.faixa-foto img{display:block;width:100%;height:auto;border-radius:3px 3px 0 0;image-rendering:auto}
+.faixa-foto::before{content:"";position:absolute;inset:-14px -14px 0 14px;border:1px solid rgba(208,208,208,.28);border-bottom:none;border-radius:3px 3px 0 0;pointer-events:none}
+@media (max-width:820px){
+  .faixa .wrap.faixa-grid{grid-template-columns:1fr;gap:40px}
+  .faixa-foto::before{display:none}
+  .faixa-texto{padding-bottom:0}
+  .faixa-foto{max-width:460px;width:100%;justify-self:center}
+}
