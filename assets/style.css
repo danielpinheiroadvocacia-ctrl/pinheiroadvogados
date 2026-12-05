@@ -339,3 +339,10 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .link-social{display:inline-flex;align-items:center;gap:8px;color:var(--claro);font-size:.8rem;letter-spacing:.06em;text-decoration:none}
 .link-social svg{width:18px;height:18px}
 .link-social:hover{color:var(--branco)}
+
+/* Foto da equipe (página Equipe jurídica) */
+.foto-equipe{padding-block:64px 48px}
+.foto-equipe figure{margin:0 auto;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.foto-equipe img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px rgba(35,31,32,.18)}
+.foto-equipe figcaption{text-align:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--medio)}
+.foto-equipe + section{padding-top:56px}
