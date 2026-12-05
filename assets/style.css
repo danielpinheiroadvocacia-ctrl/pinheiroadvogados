@@ -362,6 +362,6 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 
 /* Sócio fundador com foto: foto à esquerda, informações à direita */
 .equipe-grid .membro.destaque:not(.sem-foto){display:grid;grid-template-columns:minmax(0,320px) 1fr;border-top:3px solid var(--escuro)}
-.equipe-grid .membro.destaque .foto{height:100%;aspect-ratio:auto;min-height:100%;object-position:50% 20%}
+.equipe-grid .membro.destaque .foto{width:100%;height:auto;aspect-ratio:1083/1444;object-fit:cover;object-position:center;align-self:start}
 .equipe-grid .membro.destaque:not(.sem-foto) .info{justify-content:center}
-@media (max-width:700px){.equipe-grid .membro.destaque:not(.sem-foto){grid-template-columns:1fr}.equipe-grid .membro.destaque .foto{aspect-ratio:4/5;height:auto}}
+@media (max-width:700px){.equipe-grid .membro.destaque:not(.sem-foto){grid-template-columns:1fr}}
