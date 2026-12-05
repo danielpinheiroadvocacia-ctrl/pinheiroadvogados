@@ -371,3 +371,11 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .membro:hover .foto,.membro:focus-within .foto{filter:grayscale(0)}
 /* celulares e tablets (sem mouse): a foto já aparece colorida */
 @media (hover:none){.membro .foto{filter:none}}
+
+/* Logo do escritório, discreta, no canto superior direito da foto individual (sobre a parede) */
+.membro .foto-box{position:relative;overflow:hidden;align-self:start;line-height:0}
+.membro .foto-box .foto{display:block}
+.membro .foto-marca{position:absolute;right:18px;top:18px;width:78px;height:auto;opacity:.85;pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(0,0,0,.35));transition:opacity .6s ease}
+.membro:hover .foto-marca{opacity:1}
+@media (max-width:700px){.membro .foto-marca{width:70px;right:14px;top:14px}}

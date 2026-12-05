@@ -179,7 +179,7 @@
         var areas = (m.areas || []).map(function (s) { return '<span>' + esc(AREAS[s] || s) + '</span>'; }).join('');
         var esp = (m.especializacoes || []).filter(Boolean);
         return '<article class="membro' + (m.foto ? '' : ' sem-foto') + (i === 0 && l.length > 1 ? ' destaque' : '') + '">' +
-          (m.foto ? '<img class="foto" src="' + esc(img(m.foto)) + '" alt="Foto de ' + esc(m.nome) + '">' : '') +
+          (m.foto ? '<div class="foto-box"><img class="foto" src="' + esc(img(m.foto)) + '" alt="Foto de ' + esc(m.nome) + '"><img class="foto-marca" src="' + ROOT + 'marca/logo-vertical-prata.svg" alt="" aria-hidden="true"></div>' : '') +
           '<div class="info"><span class="cargo">' + esc(m.cargo || '') + '</span><h3>' + esc(m.nome) + '</h3>' +
           (m.oab ? '<span class="oab">' + esc(m.oab) + '</span>' : '') +
           (m.titulacao ? '<p class="titulacao">' + esc(m.titulacao) + '</p>' : '') +
