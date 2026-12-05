@@ -428,3 +428,5 @@ footer .logo-svg{height:72px;width:auto;color:var(--claro)}
 .perfil-atuacao a::after{content:"\203A";font-size:1.3rem;color:var(--medio);transition:transform .25s}
 .perfil-atuacao a:hover{padding-left:8px}
 .perfil-atuacao a:hover::after{transform:translateX(4px)}
+.perfil-atuacao span{display:block;padding:14px 2px;color:var(--escuro);font-weight:600}
+.perfil-atuacao a,.perfil-atuacao span{min-height:64px;box-sizing:border-box;display:flex;align-items:center}

@@ -116,6 +116,12 @@ collections:
                 widget: list
                 required: false
                 field: { name: item, label: Especialização, widget: string }
+              - name: atuacao
+                label: "Atuação (aparece no perfil; uma área por item, ex.: Direito Público)"
+                label_singular: Área
+                widget: list
+                required: false
+                field: { name: item, label: Área, widget: string }
               - name: areas
                 label: Áreas de atuação
                 widget: select

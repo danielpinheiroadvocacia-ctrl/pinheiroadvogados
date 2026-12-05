@@ -206,6 +206,18 @@
     });
   }
 
+  // Atuação do advogado: lista livre ("atuacao"); se vazia, usa as áreas selecionadas ("areas")
+  function semAcento(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  var AREA_CHAVES = [['servidor', 'direito-do-servidor-publico'], ['previdenc', 'direito-previdenciario'], ['famil', 'familia-e-sucessoes'],
+    ['sucess', 'familia-e-sucessoes'], ['imobili', 'direito-imobiliario'], ['possess', 'direito-imobiliario'], ['tribut', 'direito-tributario'],
+    ['consumidor', 'direito-do-consumidor'], ['trabalh', 'direito-trabalhista'], ['criminal', 'direito-criminal'], ['penal', 'direito-criminal'],
+    ['empresar', 'direito-empresarial'], ['societar', 'direito-empresarial'], ['civil', 'direito-civil'], ['publico', 'direito-publico']];
+  function areaSlug(t) { var n = semAcento(t); for (var k = 0; k < AREA_CHAVES.length; k++) if (n.indexOf(AREA_CHAVES[k][0]) >= 0) return AREA_CHAVES[k][1]; return ''; }
+  function atuacao(m) {
+    var l = (m.atuacao || []).filter(Boolean);
+    return l.length ? l : (m.areas || []).map(function (a) { return AREAS[a] || a; });
+  }
+
   // Perfil individual (advogado.html?p=nome-do-advogado)
   var pf = document.getElementById('perfil');
   if (pf) {
@@ -224,8 +236,9 @@
         (m.oab ? '<p class="oab">' + esc(m.oab) + '</p>' : '') +
         (m.titulacao ? '<h2 class="perfil-tit">' + esc(m.titulacao) + '</h2>' : '') +
         (esp.length ? '<ul class="especializacoes">' + esp.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') +
-        ((m.areas || []).length ? '<div class="perfil-atuacao"><h2>Atuação</h2><ul>' + m.areas.map(function (a) {
-          return '<li><a href="' + ROOT + 'areas/' + esc(a) + '.html">' + esc(AREAS[a] || a) + '</a></li>';
+        (atuacao(m).length ? '<div class="perfil-atuacao"><h2>Atuação</h2><ul>' + atuacao(m).map(function (t) {
+          var sl = areaSlug(t);
+          return '<li>' + (sl ? '<a href="' + ROOT + 'areas/' + sl + '.html">' + esc(t) + '</a>' : '<span>' + esc(t) + '</span>') + '</li>';
         }).join('') + '</ul></div>' : '') +
         (m.email ? '<a class="mail" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
         '<a class="voltar" href="' + ROOT + 'equipe.html">&#8249; Voltar para a Equipe jurídica</a>' +
