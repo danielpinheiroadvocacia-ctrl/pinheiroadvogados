@@ -38,6 +38,7 @@ collections:
                 widget: select
                 options:
                   - { label: Direito Público, value: direito-publico }
+                  - { label: Licitações e Contratos, value: licitacoes-e-contratos }
                   - { label: Direito Civil, value: direito-civil }
                   - { label: Direito Tributário, value: direito-tributario }
                   - { label: Direito do Consumidor, value: direito-do-consumidor }
@@ -129,6 +130,7 @@ collections:
                 required: false
                 options:
                   - { label: Direito Público, value: direito-publico }
+                  - { label: Licitações e Contratos, value: licitacoes-e-contratos }
                   - { label: Direito Civil, value: direito-civil }
                   - { label: Direito Tributário, value: direito-tributario }
                   - { label: Direito do Consumidor, value: direito-do-consumidor }

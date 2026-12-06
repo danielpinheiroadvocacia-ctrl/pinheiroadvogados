@@ -4,6 +4,7 @@
   var ROOT = document.body.getAttribute('data-root') || '';
   var AREAS = {
     'direito-publico': 'Direito Público',
+    'licitacoes-e-contratos': 'Licitações e Contratos',
     'direito-civil': 'Direito Civil',
     'direito-tributario': 'Direito Tributário',
     'direito-do-consumidor': 'Direito do Consumidor',
@@ -208,7 +209,7 @@
 
   // Atuação do advogado: lista livre ("atuacao"); se vazia, usa as áreas selecionadas ("areas")
   function semAcento(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-  var AREA_CHAVES = [['servidor', 'direito-do-servidor-publico'], ['previdenc', 'direito-previdenciario'], ['famil', 'familia-e-sucessoes'],
+  var AREA_CHAVES = [['licita', 'licitacoes-e-contratos'], ['servidor', 'direito-do-servidor-publico'], ['previdenc', 'direito-previdenciario'], ['famil', 'familia-e-sucessoes'],
     ['sucess', 'familia-e-sucessoes'], ['imobili', 'direito-imobiliario'], ['possess', 'direito-imobiliario'], ['tribut', 'direito-tributario'],
     ['consumidor', 'direito-do-consumidor'], ['trabalh', 'direito-trabalhista'], ['criminal', 'direito-criminal'], ['penal', 'direito-criminal'],
     ['empresar', 'direito-empresarial'], ['societar', 'direito-empresarial'], ['civil', 'direito-civil'], ['publico', 'direito-publico']];
