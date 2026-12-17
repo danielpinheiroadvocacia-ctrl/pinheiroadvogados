@@ -1,6 +1,42 @@
 {
   "novidades": [
     {
+      "titulo": "Emenda Constitucional 141/2026 acaba com a escala 6x1",
+      "slug": "ec-141-2026-fim-da-escala-6x1",
+      "categoria": "legislacao",
+      "data": "2026-12-17",
+      "autor": "Pinheiro Advogados",
+      "resumo": "A emenda reduz a jornada para 42 horas semanais desde 16 de dezembro de 2026 e para 40 horas a partir de 16 de dezembro de 2027, com dois dias de descanso e sem corte de salário.",
+      "imagem": "",
+      "corpo": "Publicada em 16 de outubro de 2026, a Emenda Constitucional nº 141 alterou o art. 7º da Constituição. A jornada normal passa a ter limite de 8 horas por dia e 40 horas por semana, e o trabalhador ganha dois dias de repouso semanal remunerado, um deles preferencialmente aos domingos.\n\nA mudança é gradual: desde 16 de dezembro de 2026, o limite é de 42 horas semanais; a partir de 16 de dezembro de 2027, de 40 horas. A emenda proíbe qualquer redução de salário ou de piso salarial e retirou a validade das cláusulas coletivas que contrariem as novas regras.\n\n[Leia a análise completa](artigo.html?id=fim-da-escala-6x1-ec-141-e-decisao-do-stf).",
+      "fonte_nome": "Planalto: Emenda Constitucional nº 141/2026",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm"
+    },
+    {
+      "titulo": "STF mantém a nova jornada de 42 horas desde 16 de dezembro",
+      "slug": "stf-mantem-nova-jornada-escala-5x2",
+      "categoria": "jurisprudencia",
+      "data": "2026-12-17",
+      "autor": "Pinheiro Advogados",
+      "resumo": "Por 7 votos a 3, o Supremo rejeitou o adiamento pedido por confederações empresariais e fixou regras para a transição da escala 6x1 para a 5x2.",
+      "imagem": "",
+      "corpo": "No julgamento das ADIs 8.041, 8.042, 8.051 e 8.052, encerrado na noite de 15 de dezembro, o STF manteve o início da nova jornada em 16 de dezembro de 2026. O relator, ministro Flávio Dino, foi acompanhado pela maioria; ficaram vencidos os ministros Luiz Fux, Edson Fachin e André Mendonça.\n\nEntre as regras fixadas: sem acordo coletivo, as 42 horas podem ser distribuídas em cinco dias de até 8h24, sem que os 24 minutos sejam pagos como hora extra até 15 de dezembro de 2027; acordos e convenções podem compensar folgas, garantindo a média de dois descansos por semana no mês; e empresas e sindicatos têm 90 dias para renegociar contrapartidas, sem retirada unilateral de benefícios.\n\n[Leia a análise completa](artigo.html?id=fim-da-escala-6x1-ec-141-e-decisao-do-stf).",
+      "fonte_nome": "Supremo Tribunal Federal",
+      "fonte_url": "https://noticias.stf.jus.br/postsnoticias/stf-tem-maioria-para-manter-inicio-da-jornada-5x2-nesta-quarta-feira-16/"
+    },
+    {
+      "titulo": "Escala 5x2: os prazos da transição para empresas e sindicatos",
+      "slug": "escala-5x2-prazos-da-transicao",
+      "categoria": "prazos",
+      "data": "2026-12-17",
+      "autor": "Pinheiro Advogados",
+      "resumo": "Renegociação de normas coletivas até 16 de março de 2027, aditivos de contratos públicos até 14 de abril de 2027 e jornada de 40 horas em 16 de dezembro de 2027.",
+      "imagem": "",
+      "corpo": "Com a Emenda Constitucional nº 141/2026 e a decisão do STF, a transição para a nova jornada segue estas datas:\n\n- **16/12/2026:** jornada máxima de 42 horas semanais e dois dias de descanso remunerado;\n- **16/03/2027:** fim do prazo de 90 dias para empresas e sindicatos renegociarem as contrapartidas das normas coletivas atingidas;\n- **14/04/2027:** prazo final para os aditivos dos contratos com o poder público que envolvem mão de obra dedicada;\n- **16/12/2027:** jornada máxima de 40 horas semanais.\n\n[Leia a análise completa](artigo.html?id=fim-da-escala-6x1-ec-141-e-decisao-do-stf).",
+      "fonte_nome": "",
+      "fonte_url": ""
+    },
+    {
       "titulo": "MEI: novo teto de faturamento e perdão de dívidas federais",
       "slug": "mei-novo-teto-e-perdao-de-dividas",
       "categoria": "legislacao",
